@@ -1,0 +1,87 @@
+============================================================
+  GUIA DE INTEGRACAO - ARQUIVOS .json DO SITE
+============================================================
+
+Esta pasta contem os M3U do site e, quando necessario, um
+arquivo "<nome>_index.json" que o SITE deve consultar antes
+de carregar o M3U.
+
+============================================================
+FLUXO QUE O SITE DEVE SEGUIR
+============================================================
+
+1) Para carregar uma pagina (ex: series):
+
+   a) Tente abrir "<nome>_index.json".
+      Ex: "series_index.json"
+
+   b) Se o arquivo EXISTIR:
+      - Leia o JSON
+      - Carregue cada "parte" na ordem do array "partes"
+      - Concatene os itens (M3U) na ordem listada
+
+   c) Se o arquivo NAO EXISTIR:
+      - Carregue direto o "<nome>.m3u"
+      - Ex: "series.m3u"
+
+2) NUNCA carregue "<nome>.m3u" e "<nome>_index.json" juntos.
+   Eles sao mutuamente exclusivos:
+     - Se tem _index.json -> use as partes
+     - Se tem .m3u         -> use o arquivo unico
+
+============================================================
+ESTRUTURA DO _index.json
+============================================================
+
+{
+  "arquivo_base":  "series",
+  "gerado_em":     "2026-12-10T01:45:00",
+  "limite_bytes":  5500000,
+  "total_partes":  7,
+  "total_itens":   225609,
+  "total_bytes":   36500000,
+  "partes": [
+    {"arquivo": "series_parte01.m3u", "itens": 33000, "bytes": 5480000},
+    {"arquivo": "series_parte02.m3u", "itens": 32500, "bytes": 5420000}
+  ]
+}
+
+CAMPOS:
+  arquivo_base  -> nome do M3U original (sem extensao)
+  gerado_em     -> data de geracao (ISO 8601)
+  limite_bytes  -> tamanho maximo que cada parte respeita
+  total_partes  -> quantas partes existem
+  total_itens   -> soma de itens de todas as partes
+  total_bytes   -> soma de bytes de todas as partes
+  partes[]      -> lista ordenada das partes
+
+============================================================
+EXEMPLO (pseudocodigo)
+============================================================
+
+  function carregar(nome) {
+      if (existe(nome + "_index.json")) {
+          const idx = ler_json(nome + "_index.json");
+          let todos = [];
+          for (const p of idx.partes) {
+              todos = todos.concat(carregar_m3u(p.arquivo));
+          }
+          return todos;
+      }
+      return carregar_m3u(nome + ".m3u");
+  }
+
+  // uso:
+  carregar("series")  -> carrega series_index.json + partes
+                         OU series.m3u (se nao houver index)
+
+============================================================
+REGRAS IMPORTANTES
+============================================================
+
+- O site NUNCA precisa saber o tamanho do arquivo.
+- O site NUNCA precisa concatenar manualmente: basta ler o JSON.
+- Se um M3U foi dividido, "<nome>.m3u" NAO EXISTE.
+- Se um M3U NAO foi dividido, "<nome>_index.json" NAO EXISTE.
+- Nao editar este arquivo nem os _parteNN.m3u manualmente.
+============================================================

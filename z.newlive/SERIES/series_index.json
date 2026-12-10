@@ -1,0 +1,45 @@
+{
+  "arquivo_base": "series",
+  "gerado_em": "2026-12-10T02:32:45",
+  "limite_bytes": 5500000,
+  "total_partes": 7,
+  "total_itens": 113339,
+  "total_bytes": 38258544,
+  "partes": [
+    {
+      "arquivo": "series_parte01.m3u",
+      "itens": 18527,
+      "bytes": 5524331
+    },
+    {
+      "arquivo": "series_parte02.m3u",
+      "itens": 16471,
+      "bytes": 5524593
+    },
+    {
+      "arquivo": "series_parte03.m3u",
+      "itens": 16585,
+      "bytes": 5525297
+    },
+    {
+      "arquivo": "series_parte04.m3u",
+      "itens": 16392,
+      "bytes": 5527242
+    },
+    {
+      "arquivo": "series_parte05.m3u",
+      "itens": 13780,
+      "bytes": 5514127
+    },
+    {
+      "arquivo": "series_parte06.m3u",
+      "itens": 16246,
+      "bytes": 5520271
+    },
+    {
+      "arquivo": "series_parte07.m3u",
+      "itens": 15338,
+      "bytes": 5122683
+    }
+  ]
+}
