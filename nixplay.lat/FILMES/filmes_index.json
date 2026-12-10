@@ -1,20 +1,15 @@
 {
   "arquivo_base": "filmes",
-  "gerado_em": "2026-12-10T01:59:07",
+  "gerado_em": "2026-12-10T15:42:47",
   "limite_bytes": 5500000,
-  "total_partes": 2,
-  "total_itens": 25394,
-  "total_bytes": 6455971,
+  "total_partes": 1,
+  "total_itens": 14882,
+  "total_bytes": 5023908,
   "partes": [
     {
-      "arquivo": "filmes_parte01.m3u",
-      "itens": 21792,
-      "bytes": 5534295
-    },
-    {
-      "arquivo": "filmes_parte02.m3u",
-      "itens": 3602,
-      "bytes": 921676
+      "arquivo": "filmes.m3u",
+      "itens": 14882,
+      "bytes": 5023908
     }
   ]
 }
