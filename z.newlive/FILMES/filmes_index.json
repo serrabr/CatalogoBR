@@ -1,0 +1,15 @@
+{
+  "arquivo_base": "filmes",
+  "gerado_em": "2026-12-10T15:42:47",
+  "limite_bytes": 5500000,
+  "total_partes": 1,
+  "total_itens": 14882,
+  "total_bytes": 5023908,
+  "partes": [
+    {
+      "arquivo": "filmes.m3u",
+      "itens": 14882,
+      "bytes": 5023908
+    }
+  ]
+}
