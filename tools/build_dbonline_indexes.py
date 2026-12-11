@@ -164,7 +164,7 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
 
 
 def write_index(path: Path, data: dict[str, Any]) -> bool:
-    serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if path.exists() and path.read_text(encoding="utf-8") == serialized:
         print(f"Unchanged: {path.relative_to(ROOT)}")
         return False
