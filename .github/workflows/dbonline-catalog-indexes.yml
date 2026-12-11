@@ -6,6 +6,7 @@ on:
     paths:
       - "dbonline/SERIES/series_parte*.m3u"
       - "dbonline/SERIES/seriesNovela_parte*.m3u"
+      - "tools/build_dbonline_indexes.py"
   workflow_dispatch:
 
 permissions:
