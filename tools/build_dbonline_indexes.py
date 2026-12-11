@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild compact DBONLINE series and novela indexes from the M3U source files.
 
+Generator version: 1.
+
 The generated files are consumed by RedeBR/dbonline/js/app.js. Keep this schema
 in sync with that application.
 """
