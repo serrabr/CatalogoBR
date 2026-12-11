@@ -1,0 +1,41 @@
+name: Rebuild ENCONTREAQUIX lightweight indexes
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "encontreaquix/SERIES/series_parte*.m3u"
+      - "encontreaquix/SERIES/seriesNovela_parte*.m3u"
+      - "tools/build_encontreaquix_indexes.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: encontreaquix-catalog-indexes
+  cancel-in-progress: true
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout catalog
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Rebuild lightweight indexes
+        run: python tools/build_encontreaquix_indexes.py
+      - name: Commit updated indexes
+        run: |
+          if git diff --quiet -- encontreaquix/SERIES/series_catalog_index.json encontreaquix/SERIES/novelas_catalog_index.json; then
+            echo "Catalog indexes are already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add encontreaquix/SERIES/series_catalog_index.json encontreaquix/SERIES/novelas_catalog_index.json
+          git commit -m "Rebuild ENCONTREAQUIX lightweight catalog indexes"
+          git push
