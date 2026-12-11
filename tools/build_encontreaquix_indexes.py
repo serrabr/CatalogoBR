@@ -217,3 +217,5 @@ if __name__ == "__main__":
         raise
 
 # ENCONTREAQUIX index build workflow enabled.
+
+# Publish generated catalog indexes after staging.
