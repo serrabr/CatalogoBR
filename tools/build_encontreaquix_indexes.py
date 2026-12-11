@@ -215,3 +215,5 @@ if __name__ == "__main__":
     except Exception as exc:  # Fail the workflow loudly instead of publishing partial indexes.
         print(f"ERROR: {exc}", file=sys.stderr)
         raise
+
+# ENCONTREAQUIX index build workflow enabled.
