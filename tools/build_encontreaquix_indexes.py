@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild compact ENCONTREAQUIX series and novela indexes from the M3U source files.
 
-Generator version: 1.
+Generator version: 2.
 
 The generated files are consumed by RedeBR/encontreaquix/js/app.js. Keep this schema
 in sync with that application.
@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SERIES_DIR = ROOT / "encontreaquix" / "SERIES"
 
 ATTR_CACHE: dict[str, re.Pattern[str]] = {}
+SHARD_COUNTS = {"series": 32, "novelas": 8}
+GENERATED_SHARDS: dict[str, dict[str, list[dict[str, Any]]]] = {}
 EPISODE_PATTERNS = (
     re.compile(r"S(\d{1,3})E(\d{1,4})", re.IGNORECASE),
     re.compile(r"(\d{1,2})x(\d{1,3})", re.IGNORECASE),
@@ -93,7 +95,7 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
     for path in files:
         relative_name = path.name
         part_episodes = 0
-        for extinf, _url in read_m3u_entries(path):
+        for extinf, url in read_m3u_entries(path):
             comma = extinf.find(",")
             display = clean(extinf[comma + 1 :]) if comma >= 0 else clean(attr(extinf, "tvg-name"))
             tvg_name = clean(attr(extinf, "tvg-name") or display)
@@ -105,15 +107,18 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
             episode_match = EPISODE_PATTERNS[0].search(episode_text)
             if episode_match:
                 season_number = int(episode_match.group(1))
+                episode_number = int(episode_match.group(2))
             else:
                 episode_match = EPISODE_PATTERNS[1].search(episode_text)
                 season_number = int(episode_match.group(1)) if episode_match else 1
+                episode_number = int(episode_match.group(2)) if episode_match else 0
 
             key = name.lower()
             show = shows.get(key)
             if show is None:
                 show = {
                     "id": stable_id(key),
+                    "shard": f"{catalog_type}_episodes_{int(stable_id(key), 16) % SHARD_COUNTS[catalog_type]:02d}.json",
                     "name": name,
                     "logo": attr(extinf, "tvg-logo"),
                     "group": attr(extinf, "group-title"),
@@ -126,6 +131,14 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
 
             show["episodes"] += 1
             show["seasons"].add(season_number)
+            shard_file = show["shard"]
+            shard_items = GENERATED_SHARDS.setdefault(shard_file, {})
+            shard_items.setdefault(show["id"], []).append({
+                "display": display,
+                "url": url,
+                "season": season_number,
+                "episode": episode_number,
+            })
             if relative_name not in show["_part_set"]:
                 show["_part_set"].add(relative_name)
                 show["parts"].append(relative_name)
@@ -145,6 +158,7 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
         season_numbers = sorted(show["seasons"])
         items.append({
             "id": show["id"],
+            "shard": show["shard"],
             "name": show["name"],
             "logo": show["logo"],
             "group": show["group"],
@@ -155,7 +169,7 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
         })
 
     return {
-        "version": 1,
+        "version": 2,
         "catalogType": catalog_type,
         "totalShows": len(items),
         "totalEpisodes": total_episodes,
@@ -163,23 +177,40 @@ def build_catalog(catalog_type: str, files: list[Path]) -> dict[str, Any]:
     }
 
 
-def write_index(path: Path, data: dict[str, Any]) -> bool:
+def write_json(path: Path, data: dict[str, Any]) -> bool:
     serialized = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if path.exists() and path.read_text(encoding="utf-8") == serialized:
         print(f"Unchanged: {path.relative_to(ROOT)}")
         return False
     path.write_text(serialized, encoding="utf-8")
-    print(
-        f"Updated: {path.relative_to(ROOT)} "
-        f"({data['totalShows']} titles, {data['totalEpisodes']} episodes)"
-    )
+    print(f"Updated: {path.relative_to(ROOT)} ({len(serialized)} bytes)")
     return True
+
+
+def write_index(path: Path, data: dict[str, Any]) -> bool:
+    changed = write_json(path, data)
+    if changed:
+        print(f"  {data['totalShows']} titles, {data['totalEpisodes']} episodes")
+    return changed
+
+
+def write_episode_shards() -> bool:
+    changed = False
+    for filename, items in sorted(GENERATED_SHARDS.items()):
+        data = {
+            "version": 1,
+            "catalogType": "novelas" if filename.startswith("novelas_") else "series",
+            "items": items,
+        }
+        changed |= write_json(SERIES_DIR / filename, data)
+    return changed
 
 
 def main() -> int:
     series_files = sorted(SERIES_DIR.glob("series_parte*.m3u"))
     novela_files = sorted(SERIES_DIR.glob("seriesNovela_parte*.m3u"))
 
+    GENERATED_SHARDS.clear()
     series = build_catalog("series", series_files)
     novelas = build_catalog("novelas", novela_files)
 
@@ -205,7 +236,8 @@ def main() -> int:
     changed = False
     changed |= write_index(SERIES_DIR / "series_catalog_index.json", series)
     changed |= write_index(SERIES_DIR / "novelas_catalog_index.json", novelas)
-    print("Indexes rebuilt." if changed else "Indexes already up to date.")
+    changed |= write_episode_shards()
+    print("Indexes and episode shards rebuilt." if changed else "Indexes and episode shards already up to date.")
     return 0
 
 
