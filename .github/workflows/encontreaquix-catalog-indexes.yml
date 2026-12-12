@@ -30,7 +30,7 @@ jobs:
         run: python tools/build_encontreaquix_indexes.py
       - name: Commit updated indexes
         run: |
-          git add encontreaquix/SERIES/series_catalog_index.json encontreaquix/SERIES/novelas_catalog_index.json
+          git add encontreaquix/SERIES/series_catalog_index.json encontreaquix/SERIES/novelas_catalog_index.json encontreaquix/SERIES/series_episodes_*.json encontreaquix/SERIES/novelas_episodes_*.json
           if git diff --cached --quiet; then
             echo "Catalog indexes are already current."
             exit 0
