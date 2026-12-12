@@ -251,3 +251,4 @@ if __name__ == "__main__":
 # ENCONTREAQUIX index build workflow enabled.
 
 # Publish generated catalog indexes after staging.
+# Episode shard generation is enabled; each show points to one compact JSON shard.
