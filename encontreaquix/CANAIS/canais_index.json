@@ -1,0 +1,15 @@
+{
+  "arquivo_base": "canais",
+  "gerado_em": "2026-12-14T19:13:24",
+  "limite_bytes": 5500000,
+  "total_partes": 1,
+  "total_itens": 383,
+  "total_bytes": 101415,
+  "partes": [
+    {
+      "arquivo": "canais.m3u",
+      "itens": 383,
+      "bytes": 101415
+    }
+  ]
+}

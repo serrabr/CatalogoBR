@@ -1,65 +1,70 @@
 {
   "arquivo_base": "series",
-  "gerado_em": "2026-12-10T01:59:08",
+  "gerado_em": "2026-12-14T19:13:19",
   "limite_bytes": 5500000,
-  "total_partes": 11,
-  "total_itens": 225609,
-  "total_bytes": 60452440,
+  "total_partes": 12,
+  "total_itens": 229482,
+  "total_bytes": 61503710,
   "partes": [
     {
       "arquivo": "series_parte01.m3u",
-      "itens": 20592,
-      "bytes": 5537198
+      "itens": 20577,
+      "bytes": 5537116
     },
     {
       "arquivo": "series_parte02.m3u",
-      "itens": 20665,
-      "bytes": 5531526
+      "itens": 20633,
+      "bytes": 5531911
     },
     {
       "arquivo": "series_parte03.m3u",
-      "itens": 20732,
-      "bytes": 5536010
+      "itens": 20728,
+      "bytes": 5534602
     },
     {
       "arquivo": "series_parte04.m3u",
-      "itens": 20679,
-      "bytes": 5538624
+      "itens": 20659,
+      "bytes": 5537549
     },
     {
       "arquivo": "series_parte05.m3u",
-      "itens": 20718,
-      "bytes": 5533729
+      "itens": 20713,
+      "bytes": 5534249
     },
     {
       "arquivo": "series_parte06.m3u",
-      "itens": 20583,
-      "bytes": 5532662
+      "itens": 20608,
+      "bytes": 5534098
     },
     {
       "arquivo": "series_parte07.m3u",
-      "itens": 20374,
-      "bytes": 5534963
+      "itens": 20386,
+      "bytes": 5534127
     },
     {
       "arquivo": "series_parte08.m3u",
-      "itens": 20934,
-      "bytes": 5538965
+      "itens": 20798,
+      "bytes": 5537200
     },
     {
       "arquivo": "series_parte09.m3u",
-      "itens": 20838,
-      "bytes": 5529240
+      "itens": 20960,
+      "bytes": 5530501
     },
     {
       "arquivo": "series_parte10.m3u",
-      "itens": 20341,
-      "bytes": 5529010
+      "itens": 20355,
+      "bytes": 5531022
     },
     {
       "arquivo": "series_parte11.m3u",
-      "itens": 19153,
-      "bytes": 5110513
+      "itens": 20682,
+      "bytes": 5532481
+    },
+    {
+      "arquivo": "series_parte12.m3u",
+      "itens": 2383,
+      "bytes": 628854
     }
   ]
 }

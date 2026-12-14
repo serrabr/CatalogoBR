@@ -1,0 +1,15 @@
+{
+  "arquivo_base": "outros",
+  "gerado_em": "2026-12-14T19:13:24",
+  "limite_bytes": 5500000,
+  "total_partes": 1,
+  "total_itens": 1,
+  "total_bytes": 364,
+  "partes": [
+    {
+      "arquivo": "outros.m3u",
+      "itens": 1,
+      "bytes": 364
+    }
+  ]
+}
