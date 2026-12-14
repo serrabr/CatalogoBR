@@ -1,0 +1,29 @@
+
+============================================================
+ UPLOAD AVULSO - 2026-12-13 15:37:10
+============================================================
+ Repo     : https://github.com/serrabr/CatalogoBR.git
+ Origem   : /home/serrabr/120/password
+ Destino  : (raiz)
+ Total    : 1 arquivos (1.59 KB)
+
+  [OK] Upload avulso concluido em 63.1s
+
+============================================================
+ UPLOAD AVULSO - 2026-12-14 18:53:31
+============================================================
+ Repo     : https://github.com/serrabr/CatalogoBR.git
+ Origem   : /home/serrabr/120 M3U Aprimorado test/test.txt
+ Destino  : (raiz)
+ Total    : 1 arquivos (346.00 B)
+
+  [OK] Upload avulso concluido em 59.2s
+
+============================================================
+ UPLOAD AVULSO - 2026-12-14 19:25:14
+============================================================
+ Repo     : https://github.com/serrabr/CatalogoBR.git
+ Origem   : /home/serrabr/120 M3U Aprimorado test/_upload_log.txt
+ Destino  : (raiz)
+ Total    : 1 arquivos (713.00 B)
+
