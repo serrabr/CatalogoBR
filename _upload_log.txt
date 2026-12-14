@@ -39,3 +39,15 @@ fatal: Authentication failed for 'https://github.com/serrabr/CatalogoBR.git/'
  Destino  : (raiz)
  Total    : 1 arquivos (1.31 KB)
 
+  [X] Falha no push: remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/serrabr/CatalogoBR.git/'
+  [OK] Upload avulso concluido em 129.1s
+
+============================================================
+ UPLOAD AVULSO - 2026-12-14 19:33:50
+============================================================
+ Repo     : https://github.com/serrabr/CatalogoBR.git
+ Origem   : /home/serrabr/120 M3U Aprimorado test/_upload_log.txt
+ Destino  : (raiz)
+ Total    : 1 arquivos (1.87 KB)
+
